@@ -1,0 +1,104 @@
+import SPR.N7.LastWordActualChord
+import SPR.N7.LastWordOriginalSourceReadouts
+import SPR.N7.LastWordPhysicalJetShapes
+import SPR.N7.DirectLastFeeReadings
+
+/-!
+# The strict chord for the actual direct seventh-order endpoint word
+
+The original seven positions and actual positive height weights fix
+the three atoms of the strict chord. The two upper contact equations
+use the unmodified ordinary odd width of the same stable box.
+-/
+
+namespace SPR.N7
+
+open Polynomial SPR.General SPR.General.RadiusBound
+
+/-- The two exact physical readings of the original direct source. -/
+theorem FiniteContactWitness.direct_last_actual_chord {K : Box 7}
+    (hs : K.Stable) (hf : ¬ K.HasSPR) (D : K.ContactCertificate)
+    (T : FiniteContactWitness K (numeratorPoly D.weak)) (B : ReferencePhase (numeratorPoly D.weak))
+    (hk : physicalPhaseWordKind (numeratorPoly D.weak) = .infinity)
+    (hw : T.phaseWord B = [1, 1, 2, 3, 4, 4, 5])
+    {Q : DirectLastSpectra K B.core} (R : DirectLastSourceRoots Q)
+    (hx : Q.x = (fun i ↦ T.frequency (directLastRow i) ^ 2))
+    (hub : R.u < Q.x 2) (hby : Q.x 2 < Q.p 1) (hyc : Q.p 1 < Q.x 3) (hcv : Q.x 3 < R.v)
+    (hG : ∀ w, 0 < Q.H.eval w) :
+    let b := Q.x 2
+    let y := Q.p 1
+    let c := Q.x 3
+    let P (w : ℝ) := (w - Q.x 0) * (w - Q.x 1) * (Q.x 6 - w)
+    let A (w : ℝ) := (Q.x 4 - w) * (Q.x 5 - w)
+    let Sb := P b / A b
+    let Sy := Q.residualAmplitude y
+    let Sc := (Q.H.eval c / Q.gain) / (P c / A c)
+    let E := lastWordEarlyFactor 0 (Q.p 0) (Q.p 2) b y Sb Sy
+    let L := lastWordLateFactor 0 (Q.p 0) (Q.p 2) c y Sc Sy
+    lastWordOddWindow R.u R.v b * lastWordEarlyCharge R.u R.v b y E +
+      lastWordOddWindow R.u R.v c * lastWordLateCharge R.u R.v c y L < 0 := by
+  obtain ⟨_, hdeg, _⟩ := infinity_reference_core_geometry hs hf D B hk
+  have hb : B.core.natDegree ≤ 7 := hdeg.trans_le (by decide)
+  let F := evenAxis B.core
+  let H := oddEnd K false
+  let V := oddWidth K
+  have hRef : F = C (-1 : ℝ) * nodeProduct Q.p :=
+    Q.reference.trans (lastWord_sourceTriple_nodeProduct Q.p)
+  have hH₃deg : H.natDegree = 3 := by
+    rw [show H = sourceTriple R.g R.z R.f from R.source_odd,
+      sourceTriple_factors, sourceTriple_lc, natDegree_C_mul (by norm_num), nodeProduct_degree]
+    rfl
+  have hH₃ : H.coeff 3 ≤ 0 := by
+    have h := (congrArg H.coeff hH₃deg).symm
+    change H.coeff 3 = H.leadingCoeff at h
+    rw [h, show H = sourceTriple R.g R.z R.f from R.source_odd, sourceTriple_lc]
+    norm_num
+  have hpn (i : Fin 7) (j : Fin 3) : Q.p j ≠ Q.x i := by
+    fin_cases j
+    · exact (Q.p_first.trans_le (Q.x_order.monotone (Fin.zero_le i))).ne
+    · by_cases hi : i ≤ 2
+      · exact ((Q.x_order.monotone hi).trans_lt hby).ne'
+      · exact (hyc.trans_le (Q.x_order.monotone (show (3 : Fin 7) ≤ i by omega))).ne
+    · by_cases hi : i ≤ 5
+      · exact ((Q.x_order.monotone hi).trans_lt Q.second_p).ne'
+      · exact (Q.p_last.trans_le (Q.x_order.monotone (show (6 : Fin 7) ≤ i by omega))).ne
+  have hFn (i : Fin 7) : F.eval (Q.x i) ≠ 0 := by
+    rw [hRef, eval_mul, eval_C, eval_nodeProduct]
+    exact mul_ne_zero (by norm_num) (Finset.prod_ne_zero_iff.mpr
+      (fun j _ ↦ sub_ne_zero.mpr (hpn i j).symm))
+  have hh (i : Fin 7) :
+      0 < -((H.eval (Q.x i) +
+        (if i = 2 then V.eval (Q.x 2) else 0) + (if i = 3 then V.eval (Q.x 3) else 0)) /
+          F.eval (Q.x i)) / nodeDenominator Q.x i := by
+    rw [hx]
+    exact T.direct_last_source_weights hs hf D B hk hw (by simpa only [hx] using hFn) i
+  have hS {e : Bool} :
+      directLastUpperSpectrum K B.core e = directLastSpectrum K B.core e +
+        X * ((C R.gain * ((X - C R.u) * (X - C R.v))) * V) := by
+    rw [directLastUpperSpectrum_eq K hb, R.reference_odd]
+  have hearly := lastWord_physical_early_shape Q.upper_factor (hS (e := true))
+  have hlate := lastWord_physical_late_shape Q.lower_factor (hS (e := false))
+  obtain ⟨hzeroB, _, hzeroC, _⟩ := T.direct_last_upper_jets hs hf D B hk hw
+  have hzeroB' : (directLastUpperSpectrum K B.core true).eval (Q.x 2) = 0 := by simpa [hx] using hzeroB
+  have hzeroC' : (directLastUpperSpectrum K B.core false).eval (Q.x 3) = 0 := by simpa [hx] using hzeroC
+  have hmid :
+      Q.p 1 * R.gain * lastWordOddWindow R.u R.v (Q.p 1) * H.eval (Q.p 1) =
+        -(Q.gain * ((Q.p 1 - Q.x 0) * (Q.p 1 - Q.x 1) * (Q.x 6 - Q.p 1)) ^ 2) := by
+    have h := Q.upper_at_pole hb 1
+    rw [R.reference_odd] at h
+    simp only [DirectLastSpectra.upperCubic, eval_mul, eval_sub, eval_X, eval_C] at h
+    unfold lastWordOddWindow H
+    linear_combination h
+  have hsp :
+      Q.gain * ((Q.p 1 - Q.x 0) * (Q.p 1 - Q.x 1) * (Q.x 6 - Q.p 1)) ^ 2 =
+        ((Q.x 4 - Q.p 1) * (Q.x 5 - Q.p 1)) ^ 2 * Q.H.eval (Q.p 1) := by
+    have h := congrArg (eval (Q.p 1)) (Q.square_difference hb)
+    simp only [DirectLastSpectra.upperCubic, DirectLastSpectra.lowerPair, eval_mul, eval_sub,
+      eval_X, eval_C, eval_pow, sourceTriple_eval, sub_self, zero_mul, mul_zero] at h
+    linear_combination h
+  exact lastWord_actual_chord Q.x_order Q.p_order Q.p_pos Q.p_first Q.first_p hby hyc
+    (Q.x_order (by decide)) Q.second_p Q.p_last hub hcv zero_lt_one R.gain_pos Q.gain_pos
+    hRef hH₃deg.le hH₃ hh hG hmid (lastWord_physical_early_value hearly hzeroB')
+    (lastWord_physical_late_value hlate hzeroC') hsp
+
+end SPR.N7

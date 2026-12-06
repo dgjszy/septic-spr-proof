@@ -1,0 +1,43 @@
+import SPR.N7.EndpointCertificate.PowerBasis
+
+/-!
+# Fixed integer coefficients of the zero-width price test L
+
+The entries list each nonzero ordinary power coefficient.
+-/
+
+namespace SPR.N7.EndpointCertificate
+
+/-- Static ordinary coefficients of the sign polynomial. -/
+def zeroPriceSignL : PowerBasis := ⟨[
+  ⟨(0, 0, 1), 1⟩,
+  ⟨(0, 1, 0), -1⟩,
+  ⟨(0, 2, 0), -1⟩,
+  ⟨(0, 2, 1), -2⟩,
+  ⟨(0, 3, 0), 1⟩,
+  ⟨(0, 4, 0), 1⟩,
+  ⟨(0, 4, 1), 1⟩,
+  ⟨(1, 0, 1), 3⟩,
+  ⟨(1, 1, 0), 1⟩,
+  ⟨(1, 1, 1), 3⟩,
+  ⟨(1, 2, 0), -2⟩,
+  ⟨(1, 2, 1), -3⟩,
+  ⟨(1, 3, 0), -3⟩,
+  ⟨(1, 3, 1), -3⟩,
+  ⟨(2, 0, 1), -5⟩,
+  ⟨(2, 0, 2), -8⟩,
+  ⟨(2, 1, 0), 1⟩,
+  ⟨(2, 1, 1), 2⟩,
+  ⟨(2, 2, 0), 3⟩,
+  ⟨(2, 2, 1), 11⟩,
+  ⟨(2, 2, 2), 8⟩,
+  ⟨(3, 0, 1), -3⟩,
+  ⟨(3, 0, 2), -4⟩,
+  ⟨(3, 1, 0), -1⟩,
+  ⟨(3, 1, 1), -5⟩,
+  ⟨(3, 1, 2), -4⟩,
+  ⟨(4, 0, 1), 4⟩,
+  ⟨(4, 0, 2), 12⟩,
+  ⟨(4, 0, 3), 8⟩]⟩
+
+end SPR.N7.EndpointCertificate
