@@ -1,5 +1,8 @@
 # 七阶区间多项式族鲁棒严格正实综合形式化证明（`septic-spr-proof`）
 
+> [!NOTE]
+> 后续开发与维护已迁至 [RobustSPR](https://github.com/dgjszy/RobustSPR)（私有仓库，需访问权限）。
+
 本项目是**七阶 Hurwitz 稳定区间多项式族鲁棒严格正实（SPR）综合定理**的独立 Lean 4.30.0 / mathlib 形式化证明仓库。
 
 ## 主定理

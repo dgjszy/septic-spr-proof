@@ -1,5 +1,8 @@
 # Septic Interval Polynomial SPR Synthesis (`septic-spr-proof`)
 
+> [!NOTE]
+> Development and maintenance have moved to [RobustSPR](https://github.com/dgjszy/RobustSPR) (private, access required).
+
 A self-contained Lean 4.30.0 / mathlib formalization of **robust strictly positive real (SPR) synthesis for seventh-order Hurwitz-stable interval polynomial families**.
 
 ## Main Theorem
