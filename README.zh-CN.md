@@ -1,7 +1,7 @@
 # 七阶区间多项式族鲁棒严格正实综合形式化证明（`septic-spr-proof`）
 
 > [!NOTE]
-> 后续开发与维护已迁至 [RobustSPR](https://github.com/dgjszy/RobustSPR)（私有仓库，需访问权限）。
+> 后续开发与维护已迁至 [RobustSPR](https://github.com/dgjszy/RobustSPR)。
 
 本项目是**七阶 Hurwitz 稳定区间多项式族鲁棒严格正实（SPR）综合定理**的独立 Lean 4.30.0 / mathlib 形式化证明仓库。
 
@@ -13,7 +13,7 @@
 theorem SPR.N7.robustSPR : SPR.N7.RobustSPRStatement
 ```
 
-其中 `SPR.N7.RobustSPRStatement` 即 `SPR.General.P 7`：对任意首一七阶实区间多项式箱（允许任意系数区间退化为单点 $l_j = u_j$），只要全箱每个成员均严格 Hurwitz 稳定，则存在同一个实际次数恰为 $7$ 的实多项式分子 $b(s)$，使得对箱中所有成员 $a$ 及所有实频率 $\omega \in \mathbb{R}$ 均有 $\operatorname{Re}[b(\mathrm{i}\omega)/a(\mathrm{i}\omega)] > 0$。
+其中 `SPR.N7.RobustSPRStatement` 即 `SPR.General.P 7`：对任意首一七阶实区间多项式箱（允许任意系数区间退化为单点 $l_j = u_j$），只要全箱每个成员均严格 Hurwitz 稳定，则存在同一个实际次数恰为 $7$ 的实多项式分子 $b(s)$，使得对箱中所有成员 $a$ 及所有实频率 $\omega \in \mathbb{R}$ 均有 $\mathrm{Re}\,[b(\mathrm{i}\omega)/a(\mathrm{i}\omega)] > 0$。
 
 ## 构建与公理审计
 

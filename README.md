@@ -1,7 +1,7 @@
 # Septic Interval Polynomial SPR Synthesis (`septic-spr-proof`)
 
 > [!NOTE]
-> Development and maintenance have moved to [RobustSPR](https://github.com/dgjszy/RobustSPR) (private, access required).
+> Development and maintenance have moved to [RobustSPR](https://github.com/dgjszy/RobustSPR).
 
 A self-contained Lean 4.30.0 / mathlib formalization of **robust strictly positive real (SPR) synthesis for seventh-order Hurwitz-stable interval polynomial families**.
 
@@ -14,14 +14,14 @@ theorem SPR.N7.robustSPR : SPR.N7.RobustSPRStatement
 ```
 
 Here `SPR.N7.RobustSPRStatement` is `SPR.General.P 7`: for every monic seventh-order real interval polynomial box
-\[
+$$
   \mathcal{K} = \left\{ s^7 + \sum_{j=0}^{6} a_j s^j : l_j \le a_j \le u_j,\ 0 \le j \le 6 \right\}
-\]
+$$
 (allowing arbitrary degenerate intervals $l_j = u_j$) whose members are all strictly Hurwitz stable, there exists a single real polynomial $b(s)$ of exact degree $7$ such that
-\[
-  \operatorname{Re}\frac{b(\mathrm{i}\omega)}{a(\mathrm{i}\omega)} > 0
+$$
+  \mathrm{Re}\,\frac{b(\mathrm{i}\omega)}{a(\mathrm{i}\omega)} > 0
   \qquad (\forall\,a \in \mathcal{K},\ \forall\,\omega \in \mathbb{R}).
-\]
+$$
 
 ## Build and Audit
 
